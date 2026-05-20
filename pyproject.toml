@@ -1,0 +1,32 @@
+[project]
+name = "ogcil"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.4.5",
+    "ogb>=1.3.6",
+    "pandas>=3.0.3",
+    "pyyaml>=6.0.3",
+    "scikit-learn>=1.8.0",
+    "torch>=2.9.0",
+    "torch-geometric>=2.7.0",
+]
+
+
+# PyTorch CUDA configuration
+# IMPORTANT: uv.toml override for index URLs does NOT work during lock generation.
+# Each machine must update the URL below directly in this file for their CUDA version.
+# Common CUDA versions:
+# - cu130: https://download.pytorch.org/whl/cu130
+# - cu128: https://download.pytorch.org/whl/cu128  
+# - cu124: https://download.pytorch.org/whl/cu124
+# - cu121: https://download.pytorch.org/whl/cu121
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu130"  # Update this for your machine's CUDA version
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cuda" }

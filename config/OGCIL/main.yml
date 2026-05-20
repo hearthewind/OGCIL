@@ -1,0 +1,78 @@
+proj_dir: ""
+model_dir: model_dir/OGCIL
+result_dir: result_dir/OGCIL
+
+
+lr: 0.001
+epochs: 5000
+batch_size: 32
+patience: 500
+train_mode: finetune_base
+valid_mode: best_valid_results
+examplar_type: CM
+gnn_type: GCN
+classifier_type: prototype_ano
+ood_classifier_type: null
+use_kd: True
+use_iid_pseudo_samples: True
+use_ood_pseudo_samples: True
+use_unlabeled_pseudo_samples: False
+use_ood_node_aggregation: False
+autocast: True
+use_text: False
+ae_type: class_conditional_VAE
+threshold_method: distance
+
+kd_loss:
+  current_task_weight: 1
+  prev_task_weight: 1
+
+prototype_ano:
+  positive_weight: 1
+  negative_weight: 1
+  distance_metric: euclidean
+  use_regular_classifier: False
+  use_learnable_distance_scale: False
+
+prototype:
+  distance_metric: euclidean
+  temperature: 1
+  use_regular_classifier: False
+  use_learnable_distance_scale: False
+
+pseudo_ood:
+  alpha: 2.0
+  beta: 2.0
+  weight: 1
+  num_samples: 100
+
+pseudo_iid:
+  weight: 1
+  num_samples: 100
+
+vae:
+  kl_loss_weight: 1
+  reconst_weight: 1
+
+pseudo_unlabeled:
+  weight: 1
+
+examplar:
+  distance: 0.5
+  budget: 10
+
+backbone:
+  n_gnn_layers: 2
+  fan_out: [25, 10]
+  pool: mean
+  hidden_dim: 256
+  #use_VGAE: False
+  n_heads: 2
+
+
+
+
+
+
+
+
